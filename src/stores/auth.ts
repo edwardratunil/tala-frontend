@@ -33,13 +33,25 @@ export const useAuthStore = defineStore("auth", {
 
     async fetchUser() {
       try {
-        const response = await authService.getUser();
-        const userData = response.data.data; 
-        console.log(userData);
+        // Bypass login - set mock user
+        const mockUser = {
+          id: 1,
+          avatar: null,
+          uuid: "mock-uuid-123",
+          name: "Mock User",
+          email: "mock@example.com",
+          phone: "+1234567890",
+          is_active: true,
+          email_verified_at: new Date().toISOString(),
+          created_at: new Date().toISOString(),
+          updated_at: new Date().toISOString(),
+          roles: [{ id: 1, name: "Admin", guard_name: "web" }],
+          permissions: ["*"]
+        };
 
-        this.user = userData;
-        this.roles = userData.roles || [];
-        this.permissions = userData.permissions || [];
+        this.user = mockUser;
+        this.roles = mockUser.roles || [];
+        this.permissions = mockUser.permissions || [];
       } catch (error) {
         this.resetState();
       }

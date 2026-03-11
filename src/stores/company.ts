@@ -1,5 +1,4 @@
 import { defineStore } from "pinia"
-import api from "@/services/api"
 
 export const useCompanyStore = defineStore("company", {
   state: () => ({
@@ -18,8 +17,18 @@ export const useCompanyStore = defineStore("company", {
 
       this.isLoading = true;
       try {
-        const res = await api.get("/companies");
-        this.companies = res.data.data;
+        // Bypass API - set mock companies
+        const mockCompanies = [
+          {
+            id: 1,
+            name: "Mock Company",
+            uuid: "mock-company-uuid",
+            created_at: new Date().toISOString(),
+            updated_at: new Date().toISOString()
+          }
+        ];
+
+        this.companies = mockCompanies;
 
         if (!this.currentCompany && this.companies.length) {
           this.currentCompany = this.companies[0];
